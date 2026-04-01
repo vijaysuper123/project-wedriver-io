@@ -1,5 +1,5 @@
-<!-- Use this file to provide workspace-specific custom instructions to Copilot. For more details, visit https://code.visualstudio.com/docs/copilot/copilot-customization#_use-a-githubcopilotinstructionsmd-file -->
-- [ ] Verify that the copilot-instructions.md file in the .github directory is created.
+<!-- Use this file to provide workspace-specific custom instructions to assistant. For more details, visit https://code.visualstudio.com/docs/assistant/assistant-customization#_use-a-githubassistantinstructionsmd-file -->
+- [ ] Verify that the assistant-instructions.md file in the .github directory is created.
 
 - [ ] Clarify Project Requirements
 	<!-- Ask for project type, language, and frameworks if not specified. Skip if already provided. -->
@@ -49,8 +49,8 @@
 - [ ] Ensure Documentation is Complete
 	<!--
 	Verify that all previous steps have been completed.
-	Verify that README.md and the copilot-instructions.md file in the .github directory exists and contains current project information.
-	Clean up the copilot-instructions.md file in the .github directory by removing all HTML comments.
+	Verify that README.md and the assistant-instructions.md file in the .github directory exists and contains current project information.
+	Clean up the assistant-instructions.md file in the .github directory by removing all HTML comments.
 	 -->
 
 <!--
@@ -71,7 +71,7 @@ DEVELOPMENT RULES:
 - Avoid adding media or external links unless explicitly requested.
 - Use placeholders only with a note that they should be replaced.
 - Use VS Code API tool only for VS Code extension projects.
-- Once the project is created, it is already opened in Visual Studio Codeâ€”do not suggest commands to open this project in Visual Studio again.
+- Once the project is created, it is already opened in Visual Studio CodeGÇödo not suggest commands to open this project in Visual Studio again.
 - If the project setup information has additional rules, follow them strictly.
 
 FOLDER CREATION RULES:
@@ -95,7 +95,7 @@ PROJECT CONTENT RULES:
 TASK COMPLETION RULES:
 - Your task is complete when:
   - Project is successfully scaffolded and compiled without errors
-  - copilot-instructions.md file in the .github directory exists in the project
+  - assistant-instructions.md file in the .github directory exists in the project
   - README.md file exists and is up to date
   - User is provided with clear instructions to debug/launch the project
 

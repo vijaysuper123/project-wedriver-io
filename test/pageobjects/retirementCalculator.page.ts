@@ -39,7 +39,7 @@ class RetirementCalculatorPage extends Page {
         const element = await browser.$(selector);
         await element.waitForExist({ timeout: 5000 });
         await element.waitForDisplayed({ timeout: 5000 });
-        await browser.execute((el) => el.scrollIntoView({ block: 'center', inline: 'nearest' }), element);
+        await browser.execute((el: HTMLElement) => el.scrollIntoView({ block: 'center', inline: 'nearest' }), element);
         return element;
     }
 
@@ -47,7 +47,7 @@ class RetirementCalculatorPage extends Page {
         const elements = await browser.$$(selector);
         for (const element of elements) {
             if (await element.isDisplayed()) {
-                await browser.execute((el) => el.scrollIntoView({ block: 'center', inline: 'nearest' }), element);
+                await browser.execute((el: HTMLElement) => el.scrollIntoView({ block: 'center', inline: 'nearest' }), element);
                 return element;
             }
         }
@@ -182,7 +182,7 @@ class RetirementCalculatorPage extends Page {
         const button = await browser.$(selectors.submitButton);
         await button.waitForDisplayed({ timeout: 5000 });
         // Scroll to center so sticky header cannot intercept the click.
-        await browser.execute((el) => el.scrollIntoView({ block: 'center', inline: 'nearest' }), button);
+        await browser.execute((el: HTMLElement) => el.scrollIntoView({ block: 'center', inline: 'nearest' }), button);
         await browser.pause(400);
         await button.click();
     }

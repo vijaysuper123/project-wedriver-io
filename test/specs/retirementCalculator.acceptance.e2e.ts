@@ -25,11 +25,11 @@ describe('Retirement Calculator Business Validation', () => {
 
         // Step 2: Enter only Current Age and Retirement Age, leave remaining fields empty and submit.
         const age = await browser.$('#current-age') as any;
-        await browser.execute((el) => el.scrollIntoView({ block: 'center', inline: 'nearest' }), age);
+        await browser.execute((el: HTMLElement) => el.scrollIntoView({ block: 'center', inline: 'nearest' }), age);
         await age.setValue('40');
 
         const retirementAge = await browser.$('#retirement-age') as any;
-        await browser.execute((el) => el.scrollIntoView({ block: 'center', inline: 'nearest' }), retirementAge);
+        await browser.execute((el: HTMLElement) => el.scrollIntoView({ block: 'center', inline: 'nearest' }), retirementAge);
         await retirementAge.setValue('68');
 
         await RetirementCalculatorPage.submit();
@@ -41,11 +41,11 @@ describe('Retirement Calculator Business Validation', () => {
 
         // Step 3: Also fill Current Income and Total Savings, but leave Annual Savings % empty and submit.
         const income = await browser.$('#current-income') as any;
-        await browser.execute((el) => el.scrollIntoView({ block: 'center', inline: 'nearest' }), income);
+        await browser.execute((el: HTMLElement) => el.scrollIntoView({ block: 'center', inline: 'nearest' }), income);
         await income.setValue('100000');
 
         const totalSavings = await browser.$('#current-total-savings') as any;
-        await browser.execute((el) => el.scrollIntoView({ block: 'center', inline: 'nearest' }), totalSavings);
+        await browser.execute((el: HTMLElement) => el.scrollIntoView({ block: 'center', inline: 'nearest' }), totalSavings);
         await totalSavings.setValue('500000');
 
         await RetirementCalculatorPage.submit();
@@ -73,23 +73,23 @@ describe('Retirement Calculator Business Validation', () => {
     it('Validate Social Security override field behavior based on user selection', async () => {
         // Fill required fields first
         const age = await browser.$("#current-age") as any;
-        await browser.execute((el) => el.scrollIntoView({ block: 'center', inline: 'nearest' }), age);
+        await browser.execute((el: HTMLElement) => el.scrollIntoView({ block: 'center', inline: 'nearest' }), age);
         await age.setValue('40');
 
         const retirementAge = await browser.$("#retirement-age") as any;
-        await browser.execute((el) => el.scrollIntoView({ block: 'center', inline: 'nearest' }), retirementAge);
+        await browser.execute((el: HTMLElement) => el.scrollIntoView({ block: 'center', inline: 'nearest' }), retirementAge);
         await retirementAge.setValue('68');
 
         const income = await browser.$("#current-income") as any;
-        await browser.execute((el) => el.scrollIntoView({ block: 'center', inline: 'nearest' }), income);
+        await browser.execute((el: HTMLElement) => el.scrollIntoView({ block: 'center', inline: 'nearest' }), income);
         await income.setValue('100000');
 
         const totalSavings = await browser.$("#current-total-savings") as any;
-        await browser.execute((el) => el.scrollIntoView({ block: 'center', inline: 'nearest' }), totalSavings);
+        await browser.execute((el: HTMLElement) => el.scrollIntoView({ block: 'center', inline: 'nearest' }), totalSavings);
         await totalSavings.setValue('500000');
 
         const annualSavings = await browser.$("#current-annual-savings") as any;
-        await browser.execute((el) => el.scrollIntoView({ block: 'center', inline: 'nearest' }), annualSavings);
+        await browser.execute((el: HTMLElement) => el.scrollIntoView({ block: 'center', inline: 'nearest' }), annualSavings);
         await annualSavings.setValue('10');
 
         // Social Security Yes/No
@@ -122,13 +122,13 @@ describe('Retirement Calculator Business Validation', () => {
     it('Validate successful retirement calculation with all form inputs completed', async () => {
         // Screenshot: Single status is selected by default.
         const singleLabel = await browser.$("label[for='single']") as any;
-        await browser.execute((el) => el.scrollIntoView({ block: 'center', inline: 'nearest' }), singleLabel);
+        await browser.execute((el: HTMLElement) => el.scrollIntoView({ block: 'center', inline: 'nearest' }), singleLabel);
         const singleScreenshot = await browser.takeScreenshot();
         allureReporter.addAttachment('Marital Status – Single selected (default)', Buffer.from(singleScreenshot, 'base64'), 'image/png');
 
         // Toggle to Married – spouse income field becomes visible.
         const marriedLabel = await browser.$("label[for='married']") as any;
-        await browser.execute((el) => el.scrollIntoView({ block: 'center', inline: 'nearest' }), marriedLabel);
+        await browser.execute((el: HTMLElement) => el.scrollIntoView({ block: 'center', inline: 'nearest' }), marriedLabel);
         await browser.execute((el: HTMLElement) => el.click(), marriedLabel);
         await browser.pause(300);
         const marriedScreenshot = await browser.takeScreenshot();
@@ -153,7 +153,7 @@ describe('Retirement Calculator Business Validation', () => {
         const setValue = async (selector: string, value: string) => {
             const el = await browser.$(selector) as any;
             await el.waitForDisplayed({ timeout: 5000 });
-            await browser.execute((e) => e.scrollIntoView({ block: 'center', inline: 'nearest' }), el);
+            await browser.execute((e: HTMLElement) => e.scrollIntoView({ block: 'center', inline: 'nearest' }), el);
             await browser.execute((el: HTMLElement, val: HTMLElement) => {
                 const input = el as unknown as HTMLInputElement;
                 const v = val as unknown as string;
