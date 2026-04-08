@@ -15,7 +15,7 @@
     "business:report": "npm run report"
   },
   "keywords": [],
-  "author": "",
+  "author": "Vijay Murugaiyan",
   "license": "ISC",
   "type": "commonjs",
   "devDependencies": {

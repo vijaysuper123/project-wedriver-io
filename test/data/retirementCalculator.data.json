@@ -1,0 +1,28 @@
+{
+  "url": "https://www.securian.com/insights-tools/retirement-calculator.html",
+  "messages": {
+    "requiredFields": "Please fill out all required fields"
+  },
+  "requiredFields": {
+    "currentAge": "40",
+    "retirementAge": "68",
+    "currentIncome": "100000",
+    "currentTotalSavings": "500000",
+    "currentAnnualSavings": "10"
+  },
+  "optionalFields": {
+    "spouseIncome": "75000",
+    "socialSecurityOverride": "4000"
+  },
+  "savings": {
+    "annualIncreaseRate": "2"
+  },
+  "defaultValuesModal": {
+    "additionalIncome": "1000",
+    "retirementDuration": "25",
+    "preRetirementRoi": "8",
+    "expectedAdditionalIncome": "$1,000",
+    "expectedRetirementDuration": "25",
+    "expectedPreRetirementRoi": "8%"
+  }
+}
